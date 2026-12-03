@@ -1,0 +1,168 @@
+{
+  "baseline": {
+    "date": "2026-11-27 16:10:37",
+    "versions": {
+      "models": {
+        "vision": {
+          "path": "/userdata/pi05-deploy/vision-full-core8/vision_full.rknn",
+          "sha256": "38271a7dbe213f2c…",
+          "size": 6327248
+        },
+        "vision_w": {
+          "path": "/userdata/pi05-deploy/vision-full-core8/vision_full.weight",
+          "sha256": "b3fd7270a76803e5…",
+          "size": 843019776
+        },
+        "prefix_a": {
+          "path": "/userdata/pi05-deploy/converted/prefix_chunk_a/prefix_chunk_a.rknn",
+          "sha256": "329a14cba3465c71…",
+          "size": 3072960
+        },
+        "prefix_b": {
+          "path": "/userdata/pi05-deploy/converted/prefix_chunk_b/prefix_chunk_b.rknn",
+          "sha256": "55041714e2d4e626…",
+          "size": 2958400
+        },
+        "action": {
+          "path": "/userdata/pi05-deploy/converted/action_step/action_step.rknn",
+          "sha256": "f812afa525210b26…",
+          "size": 3683256
+        }
+      },
+      "inputs": {
+        "inputs_imgs.npy": "4b63234f24abacd2…",
+        "inputs_noise.npy": "06c0175d4cd02ff4…",
+        "inputs_tokens.npy": "dd0512c4aa9e6b54…"
+      },
+      "checkpoint": "/userdata/pi05-deploy/models/pi05_libero_base/model.safetensors",
+      "runtime": "librknn3_api 1.2.0 (b4806e01@2026-10-29)"
+    },
+    "device_map": {
+      "card0": [
+        "vision",
+        "prefix_a",
+        "prefix_b"
+      ],
+      "card1": [
+        "action_step"
+      ]
+    },
+    "load_s": 58.56,
+    "cold_first_ms": {
+      "vision_ms": 182.6338768005371,
+      "prefix_a_ms": 352.30493545532227,
+      "prefix_b_ms": 368.03269386291504,
+      "action_10step_ms": 1817.4798488616943,
+      "total_ms": 2720.4513549804688
+    },
+    "warm_runs_ms": [
+      2932.78431892395,
+      2928.317070007324,
+      2921.1370944976807,
+      2521.178960800171,
+      2393.3491706848145
+    ],
+    "warm_mean_ms": 2739.353322982788,
+    "warm_p50_ms": 2921.1370944976807,
+    "warm_min_ms": 2393.3491706848145,
+    "warm_max_ms": 2932.78431892395,
+    "final_action_error": {
+      "max_abs": 0.008507609367370605,
+      "rel_l2": 0.0036183576320471195,
+      "cosine": 0.9999933955353228
+    },
+    "scope": "占位 token + 固定图像, 数值链路基线"
+  },
+  "runs": [
+    {
+      "run": 0,
+      "timing": {
+        "vision_ms": 182.6338768005371,
+        "prefix_a_ms": 352.30493545532227,
+        "prefix_b_ms": 368.03269386291504,
+        "action_10step_ms": 1817.4798488616943,
+        "total_ms": 2720.4513549804688
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    },
+    {
+      "run": 1,
+      "timing": {
+        "vision_ms": 174.22771453857422,
+        "prefix_a_ms": 353.2366752624512,
+        "prefix_b_ms": 367.7198886871338,
+        "action_10step_ms": 2037.600040435791,
+        "total_ms": 2932.78431892395
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    },
+    {
+      "run": 2,
+      "timing": {
+        "vision_ms": 195.91021537780762,
+        "prefix_a_ms": 395.65396308898926,
+        "prefix_b_ms": 367.2809600830078,
+        "action_10step_ms": 1969.4719314575195,
+        "total_ms": 2928.317070007324
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    },
+    {
+      "run": 3,
+      "timing": {
+        "vision_ms": 195.298433303833,
+        "prefix_a_ms": 403.28168869018555,
+        "prefix_b_ms": 378.18336486816406,
+        "action_10step_ms": 1944.373607635498,
+        "total_ms": 2921.1370944976807
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    },
+    {
+      "run": 4,
+      "timing": {
+        "vision_ms": 195.44100761413574,
+        "prefix_a_ms": 357.3765754699707,
+        "prefix_b_ms": 340.8975601196289,
+        "action_10step_ms": 1627.4638175964355,
+        "total_ms": 2521.178960800171
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    },
+    {
+      "run": 5,
+      "timing": {
+        "vision_ms": 176.33509635925293,
+        "prefix_a_ms": 387.31861114501953,
+        "prefix_b_ms": 353.0535697937012,
+        "action_10step_ms": 1476.6418933868408,
+        "total_ms": 2393.3491706848145
+      },
+      "final_action_error": {
+        "max_abs": 0.008507609367370605,
+        "rel_l2": 0.0036183576320471195,
+        "cosine": 0.9999933955353228
+      }
+    }
+  ]
+}

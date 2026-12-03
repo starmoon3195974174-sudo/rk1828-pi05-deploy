@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-27",
+  "experiment": "真实图像 + 测试 token(占位)",
+  "input": {
+    "image": "/userdata/aicp_test_aarch64/test.jpg (单张, 两视图复用)",
+    "preprocess": "resize 224x224 bilinear, RGB, x*(2/255)-1",
+    "tokens": [
+      2,
+      105,
+      2364,
+      107
+    ],
+    "noise": "与既有基线同文件(inputs_noise.npy)"
+  },
+  "card": "卡0(0000:01:00.0) 视觉+前缀, 卡1(0001:11:00.0) 动作, 8核 0xff",
+  "timing": {
+    "load_s": 59.7,
+    "wall_s": 1.27,
+    "vision_ms": 185,
+    "prefix_ms": 746,
+    "action_10step_ms": 215
+  },
+  "accuracy": {
+    "per_step_velocity_rel_l2": [
+      0.00172,
+      0.00202,
+      0.00219,
+      0.00309,
+      0.00587,
+      0.01469,
+      0.0161,
+      0.01205,
+      0.01148,
+      0.01194
+    ],
+    "first_notable_jump": "step 5 (velocity rel_l2 从 ~2e-3 跳到 1.47e-2)",
+    "final_action": {
+      "max_abs": 0.006545,
+      "rel_l2": 0.004559,
+      "cosine": 0.99998971,
+      "norm_ratio": 1.0004,
+      "all_finite": true
+    }
+  },
+  "compare_to_random_image_baseline": {
+    "final_rel_l2_random": 0.00362,
+    "final_rel_l2_real": 0.00456
+  },
+  "reproduce": "/userdata/pi05-deploy/venv/bin/python devlocal/rk1828-pi05-deploy/scripts/run_e2e_real_image.py /userdata/pi05-deploy/real_image_20261127_162724",
+  "logs": "/userdata/pi05-deploy/real_image_20261127_162724/card_run/"
+}

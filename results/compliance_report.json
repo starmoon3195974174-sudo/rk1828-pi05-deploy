@@ -1,0 +1,296 @@
+{
+  "checks": {
+    "port_order_a": {
+      "actual": [
+        "hidden_mid",
+        "k_layer0",
+        "v_layer0",
+        "k_layer1",
+        "v_layer1",
+        "k_layer2",
+        "v_layer2",
+        "k_layer3",
+        "v_layer3",
+        "k_layer4",
+        "v_layer4",
+        "k_layer5",
+        "v_layer5",
+        "k_layer6",
+        "v_layer6",
+        "k_layer7",
+        "v_layer7",
+        "k_layer8",
+        "v_layer8"
+      ],
+      "match_expected": true
+    },
+    "port_order_b": {
+      "actual": [
+        "k_layer9",
+        "v_layer9",
+        "k_layer10",
+        "v_layer10",
+        "k_layer11",
+        "v_layer11",
+        "k_layer12",
+        "v_layer12",
+        "k_layer13",
+        "v_layer13",
+        "k_layer14",
+        "v_layer14",
+        "k_layer15",
+        "v_layer15",
+        "k_layer16",
+        "v_layer16",
+        "k_layer17",
+        "v_layer17"
+      ],
+      "match_expected": true
+    },
+    "output_table": {
+      "vision": [
+        {
+          "name": "features",
+          "shape": [
+            512,
+            2048
+          ],
+          "dtype": "FP16"
+        }
+      ],
+      "prefix_a_first3": [
+        {
+          "name": "hidden_mid",
+          "shape": [
+            516,
+            2048
+          ],
+          "dtype": "FP16"
+        },
+        {
+          "name": "k_layer0",
+          "shape": [
+            516,
+            1,
+            256
+          ],
+          "dtype": "FP16"
+        },
+        {
+          "name": "v_layer0",
+          "shape": [
+            516,
+            1,
+            256
+          ],
+          "dtype": "FP16"
+        }
+      ],
+      "step0": [
+        {
+          "name": "velocity",
+          "shape": [
+            10,
+            32
+          ],
+          "dtype": "FP16"
+        }
+      ]
+    },
+    "cards": {
+      "vision": "0000:01:00.0",
+      "prefix_a": "0000:01:00.0",
+      "prefix_b": "0000:01:00.0",
+      "step0": "0000:01:00.0",
+      "all_card0": true
+    },
+    "fixed_inputs": {
+      "inputs_imgs.npy": {
+        "exists": true
+      },
+      "inputs_tokens.npy": {
+        "exists": true
+      },
+      "inputs_noise.npy": {
+        "exists": true
+      }
+    },
+    "per_step": [
+      {
+        "step": 0,
+        "velocity": {
+          "max_abs": 0.006998986005783081,
+          "rel_l2": 0.002087586374581935,
+          "cosine": 0.9999978211234234,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.0006999008357524844,
+          "rel_l2": 0.00023281583209514858,
+          "cosine": 0.9999999730706859,
+          "finite": true
+        }
+      },
+      {
+        "step": 1,
+        "velocity": {
+          "max_abs": 0.00614166259765625,
+          "rel_l2": 0.0019098406794508666,
+          "cosine": 0.9999981861689752,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.00116729736328125,
+          "rel_l2": 0.00043062907387195757,
+          "cosine": 0.9999999089326866,
+          "finite": true
+        }
+      },
+      {
+        "step": 2,
+        "velocity": {
+          "max_abs": 0.006117343902587891,
+          "rel_l2": 0.0015716762639809239,
+          "cosine": 0.9999987999072358,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.001508545875549272,
+          "rel_l2": 0.0005905466441851524,
+          "cosine": 0.9999998270097409,
+          "finite": true
+        }
+      },
+      {
+        "step": 3,
+        "velocity": {
+          "max_abs": 0.007119655609130859,
+          "rel_l2": 0.0015858452098677944,
+          "cosine": 0.9999989591720393,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.0016162395477294922,
+          "rel_l2": 0.0007584094030394481,
+          "cosine": 0.9999997298523423,
+          "finite": true
+        }
+      },
+      {
+        "step": 4,
+        "velocity": {
+          "max_abs": 0.00787353515625,
+          "rel_l2": 0.0019020814379752157,
+          "cosine": 0.9999981971209456,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.001684078574180542,
+          "rel_l2": 0.0008348837423726389,
+          "cosine": 0.9999996813104001,
+          "finite": true
+        }
+      },
+      {
+        "step": 5,
+        "velocity": {
+          "max_abs": 0.008369386196136475,
+          "rel_l2": 0.002234120034732593,
+          "cosine": 0.9999977808413819,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.0021528333425521184,
+          "rel_l2": 0.0011893385018672922,
+          "cosine": 0.9999994043291747,
+          "finite": true
+        }
+      },
+      {
+        "step": 6,
+        "velocity": {
+          "max_abs": 0.008211851119995117,
+          "rel_l2": 0.001811361238134989,
+          "cosine": 0.9999983619838433,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.002476838231086659,
+          "rel_l2": 0.0015520151553676657,
+          "cosine": 0.9999989562014454,
+          "finite": true
+        }
+      },
+      {
+        "step": 7,
+        "velocity": {
+          "max_abs": 0.011494994163513184,
+          "rel_l2": 0.0027110526440634105,
+          "cosine": 0.9999964431877322,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.0030771374702452947,
+          "rel_l2": 0.0021005324401039984,
+          "cosine": 0.9999979159741211,
+          "finite": true
+        }
+      },
+      {
+        "step": 8,
+        "velocity": {
+          "max_abs": 0.02315044403076172,
+          "rel_l2": 0.0028265322505397097,
+          "cosine": 0.9999962312585786,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.004859626293182484,
+          "rel_l2": 0.0027360315801994287,
+          "cosine": 0.9999962842480696,
+          "finite": true
+        }
+      },
+      {
+        "step": 9,
+        "velocity": {
+          "max_abs": 0.03647947311401367,
+          "rel_l2": 0.005071413806656946,
+          "cosine": 0.9999878718906882,
+          "finite": true
+        },
+        "state": {
+          "max_abs": 0.00850759148597735,
+          "rel_l2": 0.0036183592347729396,
+          "cosine": 0.9999934709509737,
+          "finite": true
+        }
+      }
+    ],
+    "final_action": {
+      "max_abs": 0.008507609367370605,
+      "rel_l2": 0.0036183576320471195,
+      "cosine": 0.9999934709585871,
+      "finite": true,
+      "card_norm": 4.4023481863299185,
+      "gold_norm": 4.401559705590774,
+      "norm_ratio": 1.0001791366678823,
+      "card_std": 0.24608029675840223,
+      "gold_std": 0.2460368239930371,
+      "card_mean": 0.003013287665316966,
+      "gold_mean": 0.0029632322378404297
+    },
+    "replay_consistency": {
+      "max_abs": 2.652406694003684e-07,
+      "rel_l2": 1.7121071194746177e-07,
+      "cosine": 0.9999999999999853,
+      "finite": true
+    },
+    "timing": {
+      "wall_s": 168.09,
+      "init_total_s": 147.3,
+      "pure_run_ms": 762.5,
+      "sync_total_ms": 718.5
+    }
+  }
+}

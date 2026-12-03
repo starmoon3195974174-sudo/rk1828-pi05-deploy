@@ -1,0 +1,10 @@
+{
+  "load_s": 59.74,
+  "wall_s": 1.27,
+  "vision_ms": 184.7,
+  "prefix_a_ms": 339.4,
+  "prefix_b_ms": 406.7,
+  "action_10step_ms": 215.2,
+  "step_mean_ms": 21.5,
+  "scope": "真实图像 + 测试 token(占位), 两视图同一张照片"
+}

@@ -1,0 +1,214 @@
+{
+  "timing": {
+    "vision": {
+      "init_ms": 8787.342,
+      "run_ms": 139.283,
+      "in_sync_ms": 12.422,
+      "out_sync_ms": 9.782,
+      "total_ms": 161.487,
+      "wall_s": 10.33
+    },
+    "prefix_a": {
+      "init_ms": 20103.659,
+      "run_ms": 227.721,
+      "in_sync_ms": 8.362,
+      "out_sync_ms": 54.362,
+      "total_ms": 290.445,
+      "wall_s": 21.92
+    },
+    "prefix_b": {
+      "init_ms": 17490.958,
+      "run_ms": 202.819,
+      "in_sync_ms": 8.236,
+      "out_sync_ms": 38.774,
+      "total_ms": 249.829,
+      "wall_s": 19.23
+    },
+    "step_0": {
+      "init_ms": 8807.64,
+      "run_ms": 19.039,
+      "in_sync_ms": 46.563,
+      "out_sync_ms": 0.5,
+      "total_ms": 66.102,
+      "wall_s": 10.25
+    },
+    "step_1": {
+      "init_ms": 8199.974,
+      "run_ms": 19.207,
+      "in_sync_ms": 54.256,
+      "out_sync_ms": 0.637,
+      "total_ms": 74.1,
+      "wall_s": 9.69
+    },
+    "step_2": {
+      "init_ms": 8790.61,
+      "run_ms": 19.247,
+      "in_sync_ms": 61.647,
+      "out_sync_ms": 0.573,
+      "total_ms": 81.467,
+      "wall_s": 10.26
+    },
+    "step_3": {
+      "init_ms": 10176.874,
+      "run_ms": 19.252,
+      "in_sync_ms": 58.247,
+      "out_sync_ms": 1.217,
+      "total_ms": 78.716,
+      "wall_s": 11.68
+    },
+    "step_4": {
+      "init_ms": 10618.86,
+      "run_ms": 19.247,
+      "in_sync_ms": 60.789,
+      "out_sync_ms": 0.861,
+      "total_ms": 80.897,
+      "wall_s": 12.12
+    },
+    "step_5": {
+      "init_ms": 11081.73,
+      "run_ms": 19.256,
+      "in_sync_ms": 59.531,
+      "out_sync_ms": 1.056,
+      "total_ms": 79.843,
+      "wall_s": 12.6
+    },
+    "step_6": {
+      "init_ms": 10804.515,
+      "run_ms": 19.405,
+      "in_sync_ms": 56.26,
+      "out_sync_ms": 0.773,
+      "total_ms": 76.438,
+      "wall_s": 12.3
+    },
+    "step_7": {
+      "init_ms": 10800.581,
+      "run_ms": 19.314,
+      "in_sync_ms": 61.043,
+      "out_sync_ms": 0.833,
+      "total_ms": 81.19,
+      "wall_s": 12.31
+    },
+    "step_8": {
+      "init_ms": 10874.559,
+      "run_ms": 19.474,
+      "in_sync_ms": 58.511,
+      "out_sync_ms": 0.867,
+      "total_ms": 78.852,
+      "wall_s": 12.38
+    },
+    "step_9": {
+      "init_ms": 10745.95,
+      "run_ms": 19.193,
+      "in_sync_ms": 61.346,
+      "out_sync_ms": 1.046,
+      "total_ms": 81.585,
+      "wall_s": 12.27
+    },
+    "total_wall_s": 168.09
+  },
+  "steps": [
+    {
+      "step": 0,
+      "t": 1.0,
+      "init_ms": 8807.64,
+      "run_ms": 19.039,
+      "in_sync_ms": 46.563,
+      "out_sync_ms": 0.5,
+      "total_ms": 66.102,
+      "wall_s": 10.25
+    },
+    {
+      "step": 1,
+      "t": 0.9,
+      "init_ms": 8199.974,
+      "run_ms": 19.207,
+      "in_sync_ms": 54.256,
+      "out_sync_ms": 0.637,
+      "total_ms": 74.1,
+      "wall_s": 9.69
+    },
+    {
+      "step": 2,
+      "t": 0.8,
+      "init_ms": 8790.61,
+      "run_ms": 19.247,
+      "in_sync_ms": 61.647,
+      "out_sync_ms": 0.573,
+      "total_ms": 81.467,
+      "wall_s": 10.26
+    },
+    {
+      "step": 3,
+      "t": 0.7,
+      "init_ms": 10176.874,
+      "run_ms": 19.252,
+      "in_sync_ms": 58.247,
+      "out_sync_ms": 1.217,
+      "total_ms": 78.716,
+      "wall_s": 11.68
+    },
+    {
+      "step": 4,
+      "t": 0.6,
+      "init_ms": 10618.86,
+      "run_ms": 19.247,
+      "in_sync_ms": 60.789,
+      "out_sync_ms": 0.861,
+      "total_ms": 80.897,
+      "wall_s": 12.12
+    },
+    {
+      "step": 5,
+      "t": 0.5,
+      "init_ms": 11081.73,
+      "run_ms": 19.256,
+      "in_sync_ms": 59.531,
+      "out_sync_ms": 1.056,
+      "total_ms": 79.843,
+      "wall_s": 12.6
+    },
+    {
+      "step": 6,
+      "t": 0.4,
+      "init_ms": 10804.515,
+      "run_ms": 19.405,
+      "in_sync_ms": 56.26,
+      "out_sync_ms": 0.773,
+      "total_ms": 76.438,
+      "wall_s": 12.3
+    },
+    {
+      "step": 7,
+      "t": 0.3,
+      "init_ms": 10800.581,
+      "run_ms": 19.314,
+      "in_sync_ms": 61.043,
+      "out_sync_ms": 0.833,
+      "total_ms": 81.19,
+      "wall_s": 12.31
+    },
+    {
+      "step": 8,
+      "t": 0.2,
+      "init_ms": 10874.559,
+      "run_ms": 19.474,
+      "in_sync_ms": 58.511,
+      "out_sync_ms": 0.867,
+      "total_ms": 78.852,
+      "wall_s": 12.38
+    },
+    {
+      "step": 9,
+      "t": 0.1,
+      "init_ms": 10745.95,
+      "run_ms": 19.193,
+      "in_sync_ms": 61.346,
+      "out_sync_ms": 1.046,
+      "total_ms": 81.585,
+      "wall_s": 12.27
+    }
+  ],
+  "tokens_note": "占位 token, 本轮仅验证数值链路",
+  "schedule": "t=1.0..0.1, dt=-0.1",
+  "device": "card0 0000:01:00.0 core_mask=0xff"
+}

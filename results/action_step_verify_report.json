@@ -1,0 +1,12 @@
+[
+  {
+    "label": "rk1828-fp16-action-step-8core",
+    "ref": "golden_velocity.npy",
+    "got": "rt_output0.npy",
+    "time": "2026-11-27 14:29:27",
+    "max_abs": 0.006143748760223389,
+    "mean_abs": 0.0012009317259071394,
+    "rel_l2": 0.0017946719635796664,
+    "cosine": 0.9999985198782735
+  }
+]

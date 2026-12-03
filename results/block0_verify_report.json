@@ -1,0 +1,32 @@
+[
+  {
+    "label": "torch-vs-numpy",
+    "ref": "/userdata/pi05-deploy/results/block_ref/io_block0.npz:ref_out",
+    "got": "/userdata/pi05-deploy/results/block_ref/torch_ref_block0.npz:torch_out",
+    "time": "2026-11-25 10:58:31",
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "rel_l2": 0.0,
+    "cosine": 1.0000000000000002
+  },
+  {
+    "label": "torch-vs-numpy-shared-input",
+    "ref": "/userdata/pi05-deploy/results/block_ref/io_block0.npz:ref_out",
+    "got": "/userdata/pi05-deploy/results/block_ref/torch_ref_block0.npz:torch_out",
+    "time": "2026-11-25 10:59:58",
+    "max_abs": 6.866455078125e-05,
+    "mean_abs": 1.9539670867059953e-06,
+    "rel_l2": 9.596059439311196e-07,
+    "cosine": 0.999999999999468
+  },
+  {
+    "label": "onnxruntime-vs-numpy-golden",
+    "ref": "/userdata/pi05-deploy/results/block_ref/io_block0.npz:ref_out",
+    "got": "/userdata/pi05-deploy/results/block_ref/ort_out_block0.npz:ort_out",
+    "time": "2026-11-25 15:40:50",
+    "max_abs": 2.6702880859375e-05,
+    "mean_abs": 9.147355811638885e-07,
+    "rel_l2": 4.074826717110387e-07,
+    "cosine": 0.9999999999998546
+  }
+]

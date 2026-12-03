@@ -1,0 +1,41 @@
+{
+  "timing": {
+    "load_all_s": 63.71,
+    "vision": 0.18106913566589355,
+    "prefix_a": 0.3521873950958252,
+    "prefix_b": 0.34786510467529297,
+    "step_0": {
+      "wall_ms": 199.5
+    },
+    "step_1": {
+      "wall_ms": 186.0
+    },
+    "step_2": {
+      "wall_ms": 188.1
+    },
+    "step_3": {
+      "wall_ms": 187.9
+    },
+    "step_4": {
+      "wall_ms": 186.3
+    },
+    "step_5": {
+      "wall_ms": 187.9
+    },
+    "step_6": {
+      "wall_ms": 190.2
+    },
+    "step_7": {
+      "wall_ms": 187.7
+    },
+    "step_8": {
+      "wall_ms": 190.6
+    },
+    "step_9": {
+      "wall_ms": 189.6
+    },
+    "total_wall_s": 66.52
+  },
+  "device": "0000:01:00.0",
+  "note": "FFI 常驻, 输入与 subprocess 版同文件"
+}

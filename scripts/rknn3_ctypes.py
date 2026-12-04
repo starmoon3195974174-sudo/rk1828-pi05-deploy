@@ -274,6 +274,51 @@ class Rknn3Model:
             self.set_input(i, arr)
         return self.run_now()
 
+    # ── 零拷贝/裸字节通道(debug 读回仍走 run/run_now) ──
+
+    def set_input_bytes(self, i, data: bytes, offset=0, sync=True):
+        """写裸字节(已是设备 dtype/布局)到输入缓冲, 不做 dtype 转换。"""
+        mem = self.in_mems[i].contents
+        if offset + len(data) > mem.size:
+            raise Rknn3Error(f"输入 {i} 写入越界: {offset}+{len(data)} > {mem.size}")
+        C.memmove(mem.virt_addr + offset, data, len(data))
+        if sync:
+            ret = self.lib.rknn3_mem_sync(self.ctx, self.in_mems[i], SYNC_TO_DEVICE)
+            if ret != RKNN3_SUCCESS:
+                raise Rknn3Error(f"mem_sync 输入 {i} 失败 ret={ret}")
+
+    def get_output_bytes(self, i, sync=True):
+        """读回输出缓冲的裸 fp16 字节(不转 f32)。"""
+        if sync:
+            ret = self.lib.rknn3_mem_sync(self.ctx, self.out_mems[i], SYNC_FROM_DEVICE)
+            if ret != RKNN3_SUCCESS:
+                raise Rknn3Error(f"mem_sync 输出 {i} 失败 ret={ret}")
+        n = self.out_attrs[i].n_elems
+        return C.string_at(self.out_mems[i].contents.virt_addr, n * 2)
+
+    def run_raw(self):
+        """只执行推理, 不读回输出(输出供下一模型直传时用)。"""
+        ret = self.lib.rknn3_run(self.ctx, self._in_tensors, self.n_in, self._out_tensors, self.n_out)
+        if ret != RKNN3_SUCCESS:
+            raise Rknn3Error(f"rknn3_run 失败 ret={ret}")
+
+    def handoff(self, out_i, next_model, in_i, dst_offset=0, nbytes=None):
+        """本模型输出 -> 下一模型输入: 主机映射裸字节直拷(同 dtype 同布局), 不做转换。
+        返回拷贝字节数。同步语义: 先 FROM_DEVICE 读本输出, 拷, 再 TO_DEVICE 写下一输入。"""
+        src = self.out_mems[out_i].contents
+        dst = next_model.in_mems[in_i].contents
+        n = nbytes or self.out_attrs[out_i].n_elems * 2
+        if dst_offset + n > dst.size:
+            raise Rknn3Error("handoff 越界")
+        ret = self.lib.rknn3_mem_sync(self.ctx, self.out_mems[out_i], SYNC_FROM_DEVICE)
+        if ret != RKNN3_SUCCESS:
+            raise Rknn3Error(f"handoff 读同步失败 ret={ret}")
+        C.memmove(dst.virt_addr + dst_offset, src.virt_addr, n)
+        ret = next_model.lib.rknn3_mem_sync(next_model.ctx, next_model.in_mems[in_i], SYNC_TO_DEVICE)
+        if ret != RKNN3_SUCCESS:
+            raise Rknn3Error(f"handoff 写同步失败 ret={ret}")
+        return n
+
     def close(self):
         if getattr(self, "ctx", None) and self.ctx:
             for m in self.in_mems + self.out_mems:

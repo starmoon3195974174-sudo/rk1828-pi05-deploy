@@ -1,0 +1,20 @@
+{
+  "load_s": 61.49,
+  "timing": {
+    "vision_ms": 161.7,
+    "vis2pa_ms": 268.0,
+    "prefix_a_ms": 0.0,
+    "prefix_b_ms": 234.6,
+    "kv_transfer_ms": 207.0,
+    "action_10step_ms": 240.1,
+    "total_ms": 1111.6
+  },
+  "final_action": {
+    "max_abs": 0.00853012502193451,
+    "rel_l2": 0.0073589423343451525,
+    "cosine": 0.999973046988981,
+    "norm_ratio": 1.0004717820950617
+  },
+  "debug": false,
+  "note": "零拷贝: 部分写拼接 + A→B直传 + K/V裸字节跨卡"
+}

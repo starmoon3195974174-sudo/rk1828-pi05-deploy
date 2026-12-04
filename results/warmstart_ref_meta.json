@@ -1,0 +1,26 @@
+{
+  "alpha": 0.5,
+  "stride": 5,
+  "H": 10,
+  "noise_seed": 7,
+  "replans": [
+    {
+      "replan": 0,
+      "t_start": 1.0,
+      "steps": 10,
+      "chunk_absmax": 1.0062517867264884
+    },
+    {
+      "replan": 1,
+      "t_start": 0.5,
+      "steps": 1,
+      "chunk_absmax": 1.0203579900932518
+    },
+    {
+      "replan": 2,
+      "t_start": 0.5,
+      "steps": 1,
+      "chunk_absmax": 1.0201189925260608
+    }
+  ]
+}

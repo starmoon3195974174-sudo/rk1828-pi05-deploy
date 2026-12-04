@@ -1,0 +1,27 @@
+{
+  "load_s": 258.7255482673645,
+  "infer_s": 73.62751054763794,
+  "vs_numpy_golden": {
+    "max_abs": 1.296401023864746e-06,
+    "rel_l2": 1.1906489472688166e-06,
+    "cosine": 0.9999999999993662
+  },
+  "apxinf_commit": "a8f0202",
+  "dtype": "fp32_reference CPU",
+  "inputs": {
+    "image": "test.jpg 两视图复用",
+    "tokens": [
+      2,
+      1065,
+      2145,
+      705,
+      1161,
+      37801,
+      611,
+      573,
+      37932,
+      108
+    ],
+    "noise": "inputs_noise.npy"
+  }
+}

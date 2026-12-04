@@ -1,0 +1,25 @@
+{
+  "n_req": 4,
+  "device_map": {
+    "card0": [
+      "vision",
+      "prefix_a"
+    ],
+    "card1": [
+      "prefix_b",
+      "action"
+    ]
+  },
+  "serial": {
+    "wall_s": 5.75,
+    "tps": 0.695,
+    "rel_l2": 0.0036183576320471195
+  },
+  "pipelined": {
+    "wall_s": 3.93,
+    "tps": 1.018,
+    "rel_l2": 0.0036183576320471195
+  },
+  "throughput_speedup": 1.46,
+  "compare_prev_unbalanced_speedup": 1.27
+}

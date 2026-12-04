@@ -1,10 +1,18 @@
 {
-  "load_s": 59.74,
-  "wall_s": 1.27,
-  "vision_ms": 184.7,
-  "prefix_a_ms": 339.4,
-  "prefix_b_ms": 406.7,
-  "action_10step_ms": 215.2,
-  "step_mean_ms": 21.5,
-  "scope": "真实图像 + 测试 token(占位), 两视图同一张照片"
+  "load_s": 61.84,
+  "wall_s": 1.42,
+  "vision_ms": 175.9,
+  "prefix_a_ms": 388.7,
+  "prefix_b_ms": 387.1,
+  "action_10step_ms": 226.5,
+  "step_mean_ms": 22.7,
+  "final_action": {
+    "max_abs": 0.00853012502193451,
+    "rel_l2": 0.0073589423343451525,
+    "cosine": 0.999973046988981,
+    "norm_ratio": 1.0004717820950617,
+    "finite": true
+  },
+  "scope": "真实图像(test.jpg 两视图) + 真实指令 'put both moka pots on the stove'(10 token), P=522",
+  "models": "P522 fp16 core8(转换自新版 ONNX)"
 }

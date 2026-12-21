@@ -1,6 +1,6 @@
 # RK3588 + 双 RK1828 NPU 部署 π0.5: 完整总结
 
-> 最后更新: 2026-12-18 | 状态: LIBERO-10 闭环 **V4 46/50=92% @839ms**(逐局零翻转) / **V5 44/50=88% @803ms**(-36ms); FP8 方向已归档
+> 最后更新: 2026-12-21 | 状态: LIBERO-10 闭环 **V4 46/50=92% @839ms**(逐局零翻转) / **V5 44/50=88% @803ms**(-36ms); FP8 方向已归档; P0 warm-start(B组待50局闭环)、P1 W8A16、P2 视觉打包/零拷贝分析完成
 
 ## 0. 一页速览
 
@@ -137,6 +137,43 @@
 - P0 方向: warm-start A/B(官方先验 1步+warm≈10步成功率, 开关已备)
 - 详见 `docs/v5_action_quant_analysis.md`
 
+### FP8 自定义算子路线研究(2026-12-21, 不可行)
+
+- 自定义算子= RK182X 协处理器 CPU 核(C908V RISC-V/RVV)纯 C 插件, target 枚举只有 CPU; 无 NPU kernel 开发/调用入口
+- FP8 仅存在于 dtype 枚举与内部 kvcache 枚举; MatMul API 无 FP8 且不支持 RK182X; Toolkit quantized_dtype 允许列表无 FP8
+- 详见 `docs/fp8_custom_op_research.md`(待厂商确认 7 问已列)
+
+### P0 warm-start 实验(2026-12-21, 待 50 局闭环)
+
+- 实现: 暖启动调制表用 ApxInf CPU 管线生成(t=0.5/0.25/1/3/1/6), 设备对拍全过; `EVAL_WARM_N` 开关进评测脚本
+- 性能(P522/P533 正逆序一致): A(7步) 811~827ms → **B(warm1) 666~679ms(1.21×)** / C(warm2) 690~704ms(1.17×) / D(warm3) 715~727ms(1.13×)
+- 精度(214 帧回放): B 首动作 rel 中位 0.121 / C 0.059 / D 0.090; 夹爪==gt B/C 173/214 vs A 181; **D 段2 夹爪异常(3/54)不可取**
+- 推荐: B(warm 1步) 进 50 局闭环; C 备选; 详见 `results/warmstart_p0_results.md`
+
+### B 组 warm-start 闭环冒烟(2026-12-21, 3/3 通过)
+
+- 配对种子(V5 成功局): task4 s7 242→235步, task6 s7 260→249步, task8 s9 483→433步; 全部成功
+- 推理 P50 656~667ms / P95 668~677ms(冷启动步 ~810ms); 夹爪方波干净, 无停滞/无漂移
+- 详见 `results/warmstart_b_smoke.md`, 数据 `results/warmstart_b_smoke/`
+
+### P1 W8A16 动作专家验证(2026-12-21, 未进生产)
+
+- 包校验+模型核查全过; attrs 与 FP16 逐项相同; kv_b 对齐逐档相等→零拷贝适用; 内存 Weight 594→325MB(-45.3%)
+- 性能: 7步 e2e 826→812 / 814→801 (-13~-14ms, -1.7%); warm1 679→676 / 667→665 (-2ms, -0.3%); 单步纯推理 23.0→21.0ms(-8.7%)
+- 精度: 六档对拍 vel rel 2.0~2.8e-3; 214 帧回放首动作 rel 中位 1.19e-3/2.26e-3, 夹爪翻转 0
+- 结论: 独立有效但小; 不建议为 0.3% 单独换生产; 详见 `results/p1_w8a16_results.md`
+
+### P2 视觉打包优化 + 零拷贝可行性 + 前缀瓶颈(2026-12-21)
+
+- 包自检过; 生产预处理确认为 uint8 RGB(8-bit 网格偏差 1.53e-5)
+- 精度: 214 帧新旧打包输入字节(含填充)/视觉输出/最终动作 **全部字节级一致**(max diff 0.0, 夹爪 0, 非有限 0)
+- 性能(修正版 v2, 4 进程正逆序): 新打包 B 一致快 12~20ms(P522 fwd -17.6/rev -12.1; P533 fwd -20.4/rev -14.8), CPU -13~-20ms/次; 隔离 bench 为主; 生产闭环(高主频)理论收益 ~5ms
+  ⚠️ v1 协议因微计时插在计时推理前预热 CPU 使 A 偏快, 原始数据保留并说明
+- 视觉塔拆解(P522, 旧路径): resize 25.5 + 归一化 4.5 + pack 24.4 + memmove 2.0 + sync_in 13.5 + NPU 139.2 + out sync/read 18.6 + vis_to_prefix 0.9 + tok_sync 9.0ms
+- 零拷贝只读核查: dtype/layout/stride/core_id 全同; aligned 2097152 ≤ prefix_in 2138112~2183168(6 档); 尾部 offset 恰 2097152 无覆盖; plan_size/绑定行为未实测, 未做绑定
+- 前缀瓶颈: prefixA 196.6 / prefixB 192.2 纯 NPU; hidden_mid 跨卡 21.7 串行; kv_a worker 27.4 完全重叠, kva_sync 32.6 暴露未重叠; 无 per-op 数据; 8 核权重均摊
+- 详见 `results/p2_results.md`, 数据 `results/p2_host_pack/`
+
 ### V4 架构(零拷贝 K/V 直传, 2026-12-17 验证完毕)
 
 - 布局: 卡0=视觉+前缀A;卡1=前缀B+动作专家; 动作专家改双 K/V 输入(kv_a/kv_b)
@@ -162,7 +199,12 @@
 | 评测结果+录像 | `results/closed_loop_dyn/`(主), `closed_loop_dyn_t1_520/`, `closed_loop_dyn_t2_520/` |
 | V4/V5 50局终版 | `results/nightly_v4_report.md`, `results/nightly_v5_report.md`, `results/nightly_v*_7step_eval_dyn_report.json` |
 | FP8 排查报告 | `docs/fp8_capability_audit.md` |
+| FP8 自定义算子研究 | `docs/fp8_custom_op_research.md` |
 | V5 后分析(动作专家量化) | `docs/v5_action_quant_analysis.md` |
+| P0 warm-start 实验 | `results/warmstart_p0_results.md`, `results/warmstart_p0/` |
+| B 组闭环冒烟 | `results/warmstart_b_smoke.md`, `results/warmstart_b_smoke/` |
+| P1 W8A16 动作专家 | `results/p1_w8a16_results.md`, `results/p1_action_w8a16/` |
+| P2 视觉打包/零拷贝/前缀瓶颈 | `results/p2_results.md`, `results/p2_host_pack/` |
 | 工程记录(踩坑全录) | `devlocal/rk1828-pi05-deploy/NOTES.md` |
 
 **转换参数(笔记本 WSL2, rknn3-toolkit2)**:

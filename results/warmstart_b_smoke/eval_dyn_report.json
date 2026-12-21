@@ -1,0 +1,49 @@
+{
+ "results": [
+  {
+   "task": 4,
+   "P": 533,
+   "episode": 0,
+   "seed": 7,
+   "success": true,
+   "steps": 235,
+   "wall_s": 275.1,
+   "act_p50_ms": 655.7,
+   "act_p95_ms": 668.2,
+   "video": "/userdata/pi05-deploy/results/warmstart_b_smoke/retry520/task4_ep0_seed7_succ.mp4",
+   "soc_c": 37.0,
+   "npu_c": 37.0,
+   "cpuB_ghz": 2.304
+  },
+  {
+   "task": 6,
+   "P": 532,
+   "episode": 0,
+   "seed": 7,
+   "success": true,
+   "steps": 249,
+   "wall_s": 271.3,
+   "act_p50_ms": 666.6,
+   "act_p95_ms": 677.0,
+   "video": "/userdata/pi05-deploy/results/warmstart_b_smoke/retry520/task6_ep0_seed7_succ.mp4",
+   "soc_c": 37.923,
+   "npu_c": 37.0,
+   "cpuB_ghz": 2.304
+  },
+  {
+   "task": 8,
+   "P": 522,
+   "episode": 0,
+   "seed": 9,
+   "success": true,
+   "steps": 433,
+   "wall_s": 619.4,
+   "act_p50_ms": 660.9,
+   "act_p95_ms": 671.4,
+   "video": "/userdata/pi05-deploy/results/warmstart_b_smoke/retry520/task8_ep0_seed9_succ.mp4",
+   "soc_c": 38.846,
+   "npu_c": 37.923,
+   "cpuB_ghz": 1.2
+  }
+ ]
+}

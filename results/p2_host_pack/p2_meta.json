@@ -1,0 +1,343 @@
+{
+ "P": 522,
+ "models": {
+  "m_vis": {
+   "core_mask": "0xff",
+   "n_in": 1,
+   "n_out": 1,
+   "non_cacheable": false,
+   "inputs": [
+    {
+     "name": "imgs_norm",
+     "shape": [
+      2,
+      1,
+      224,
+      224,
+      16
+     ],
+     "aligned_size": 3211264,
+     "n_elems": 1605632,
+     "dtype": 1,
+     "layout": 3,
+     "stride": [
+      802816,
+      802816,
+      3584,
+      16,
+      1
+     ],
+     "core_id": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "features",
+     "shape": [
+      512,
+      2048
+     ],
+     "aligned_size": 2097152,
+     "n_elems": 1048576,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      2048,
+      1
+     ],
+     "core_id": 0
+    }
+   ]
+  },
+  "m_pa": {
+   "core_mask": "0xff",
+   "n_in": 3,
+   "n_out": 2,
+   "non_cacheable": false,
+   "inputs": [
+    {
+     "name": "prefix_in",
+     "shape": [
+      522,
+      2048
+     ],
+     "aligned_size": 2138112,
+     "n_elems": 1069056,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      2048,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_cos",
+     "shape": [
+      522,
+      128
+     ],
+     "aligned_size": 133632,
+     "n_elems": 66816,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_sin",
+     "shape": [
+      522,
+      128
+     ],
+     "aligned_size": 133632,
+     "n_elems": 66816,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      1
+     ],
+     "core_id": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "hidden_mid",
+     "shape": [
+      522,
+      2048
+     ],
+     "aligned_size": 2138112,
+     "n_elems": 1069056,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      2048,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "kv_all",
+     "shape": [
+      9396,
+      256
+     ],
+     "aligned_size": 4810752,
+     "n_elems": 2405376,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      256,
+      1
+     ],
+     "core_id": 0
+    }
+   ]
+  },
+  "m_pb": {
+   "core_mask": "0xff",
+   "n_in": 3,
+   "n_out": 1,
+   "non_cacheable": false,
+   "inputs": [
+    {
+     "name": "hidden_mid",
+     "shape": [
+      522,
+      2048
+     ],
+     "aligned_size": 2138112,
+     "n_elems": 1069056,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      2048,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_cos",
+     "shape": [
+      522,
+      128
+     ],
+     "aligned_size": 133632,
+     "n_elems": 66816,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_sin",
+     "shape": [
+      522,
+      128
+     ],
+     "aligned_size": 133632,
+     "n_elems": 66816,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      1
+     ],
+     "core_id": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "kv_all",
+     "shape": [
+      9396,
+      256
+     ],
+     "aligned_size": 4810752,
+     "n_elems": 2405376,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      256,
+      1
+     ],
+     "core_id": 0
+    }
+   ]
+  },
+  "m_act": {
+   "core_mask": "0xff",
+   "n_in": 6,
+   "n_out": 1,
+   "non_cacheable": false,
+   "inputs": [
+    {
+     "name": "state",
+     "shape": [
+      10,
+      32
+     ],
+     "aligned_size": 1024,
+     "n_elems": 320,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      32,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "kv_a",
+     "shape": [
+      9396,
+      256
+     ],
+     "aligned_size": 8552448,
+     "n_elems": 2405376,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      256,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "kv_b",
+     "shape": [
+      9396,
+      256
+     ],
+     "aligned_size": 8552448,
+     "n_elems": 2405376,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      256,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_cos_a",
+     "shape": [
+      10,
+      1,
+      128
+     ],
+     "aligned_size": 2560,
+     "n_elems": 1280,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      128,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "rope_sin_a",
+     "shape": [
+      10,
+      1,
+      128
+     ],
+     "aligned_size": 2560,
+     "n_elems": 1280,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      128,
+      128,
+      1
+     ],
+     "core_id": 0
+    },
+    {
+     "name": "mods_step",
+     "shape": [
+      37,
+      3072
+     ],
+     "aligned_size": 294912,
+     "n_elems": 113664,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      3072,
+      1
+     ],
+     "core_id": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "velocity",
+     "shape": [
+      10,
+      32
+     ],
+     "aligned_size": 1024,
+     "n_elems": 320,
+     "dtype": 1,
+     "layout": 0,
+     "stride": [
+      32,
+      1
+     ],
+     "core_id": 0
+    }
+   ]
+  }
+ }
+}

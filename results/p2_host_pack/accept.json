@@ -1,0 +1,11 @@
+{
+ "frames": 214,
+ "phaseA_pack_byte_mismatch": 0,
+ "phaseA_pad_nonzero_frames": 0,
+ "phaseA_8bit_grid_max_dev": 1.52587890625e-05,
+ "phaseB_vision_out_mismatch": 0,
+ "phaseC_action_mismatch": 0,
+ "phaseC_max_abs_diff": 0.0,
+ "phaseC_gripper_sign_mismatch": 0,
+ "phaseC_nonfinite_frames": 0
+}

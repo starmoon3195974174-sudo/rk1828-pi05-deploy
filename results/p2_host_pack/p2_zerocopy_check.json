@@ -1,0 +1,248 @@
+{
+ "vision_in": {
+  "name": "imgs_norm",
+  "n_dims": 5,
+  "shape": [
+   2,
+   1,
+   224,
+   224,
+   16
+  ],
+  "aligned_size": 3211264,
+  "n_elems": 1605632,
+  "dtype": "FLOAT16",
+  "layout": "NC1HWC2",
+  "stride": [
+   802816,
+   802816,
+   3584,
+   16,
+   1
+  ],
+  "core_id": 0,
+  "orig_dims": 0,
+  "orig_shape": [],
+  "layout_id": 3
+ },
+ "vision_out": {
+  "name": "features",
+  "n_dims": 2,
+  "shape": [
+   512,
+   2048
+  ],
+  "aligned_size": 2097152,
+  "n_elems": 1048576,
+  "dtype": "FLOAT16",
+  "layout": "UNDEFINED",
+  "stride": [
+   2048,
+   1
+  ],
+  "core_id": 0,
+  "orig_dims": 0,
+  "orig_shape": [],
+  "layout_id": 0
+ },
+ "per_P": [
+  {
+   "P": 522,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     522,
+     2048
+    ],
+    "aligned_size": 2138112,
+    "n_elems": 1069056,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2138112,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1069056
+  },
+  {
+   "P": 526,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     526,
+     2048
+    ],
+    "aligned_size": 2154496,
+    "n_elems": 1077248,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2154496,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1077248
+  },
+  {
+   "P": 527,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     527,
+     2048
+    ],
+    "aligned_size": 2158592,
+    "n_elems": 1079296,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2158592,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1079296
+  },
+  {
+   "P": 528,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     528,
+     2048
+    ],
+    "aligned_size": 2162688,
+    "n_elems": 1081344,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2162688,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1081344
+  },
+  {
+   "P": 532,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     532,
+     2048
+    ],
+    "aligned_size": 2179072,
+    "n_elems": 1089536,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2179072,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1089536
+  },
+  {
+   "P": 533,
+   "prefix_in": {
+    "name": "prefix_in",
+    "n_dims": 2,
+    "shape": [
+     533,
+     2048
+    ],
+    "aligned_size": 2183168,
+    "n_elems": 1091584,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0,
+    "orig_dims": 0,
+    "orig_shape": [],
+    "layout_id": 0
+   },
+   "dtype_eq": true,
+   "layout_eq": true,
+   "core_id_eq": true,
+   "vis_out_aligned": 2097152,
+   "prefix_in_aligned": 2183168,
+   "aligned_fits": true,
+   "vis_write_bytes": 2097152,
+   "tail_offset": 2097152,
+   "overlap_with_tail": false,
+   "prefix_in_elems": 1091584
+  }
+ ]
+}

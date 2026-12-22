@@ -1,12 +1,12 @@
 # RK3588 + 双 RK1828 NPU 部署 π0.5: 完整总结
 
-> 最后更新: 2026-12-21 | 状态: LIBERO-10 闭环 **V4 46/50=92% @839ms**(逐局零翻转) / **V5 44/50=88% @803ms**(-36ms); FP8 方向已归档; P0 warm-start(B组待50局闭环)、P1 W8A16、P2 视觉打包/零拷贝分析完成
+> 最后更新: 2026-12-22 | 状态: LIBERO-10 闭环 **V5+warm B组 47/50=94% @662ms**(新最佳) / **V4 46/50=92% @839ms**(逐局零翻转) / **V5 44/50=88% @803ms**(-36ms); FP8 方向已归档; P1 W8A16、P2 视觉打包/零拷贝分析完成(未进生产)
 
 ## 0. 一页速览
 
 - **目标**: 在 RK3588 EVB + 双 RK1828 NPU 加速卡上部署 π0.5 VLA 模型(~2.3B 参数), 跑通 LIBERO-10 闭环
-- **最终成绩**: 10 任务 × 5 种子 = 50 局, **42/50 = 84%**(520 步/局); 300 步协议 62%
-- **推理速度**: 从最初的 168s/次 → **~1.06~1.17s/次**(提速 ~150 倍), 全任务抖动 <5%
+- **最终成绩**: 10 任务 × 5 种子 = 50 局, **47/50 = 94%**(V5+warm1, 520 步/局); 此前 V5(7步) 88% @803ms, V4 92% @839ms
+- **推理速度**: 从最初的 168s/次 → **~0.66s/次**(V5+warm1 闭环 P50 662ms, 提速 ~250 倍), 全任务抖动 <5%
 - **覆盖**: 一套动态形状模型覆盖全部 10 个任务(6 档前缀长度), 切换 0.1s
 - **路线**: 未走 ApxInf Backend trait(逐算子)路线——RKNN3 是图级编译推理, 自建 ctypes FFI 执行路径
 
@@ -174,6 +174,20 @@
 - 前缀瓶颈: prefixA 196.6 / prefixB 192.2 纯 NPU; hidden_mid 跨卡 21.7 串行; kv_a worker 27.4 完全重叠, kva_sync 32.6 暴露未重叠; 无 per-op 数据; 8 核权重均摊
 - 详见 `results/p2_results.md`, 数据 `results/p2_host_pack/`
 
+### V5+warm-start B/C/D 闭环终版(各 50 局@520 步, 7 步冷启动 + warm N 步, 2026-12-22)
+
+| 组 | 成功率 | 推理 P50 | P95max | 平均步数 | 总墙钟 |
+|---|---|---|---|---|---|
+| V5 (7步) | 44/50 = 88% | 803ms | 838ms | 308 | 5.7h |
+| **B (warm1)** | **47/50 = 94%** | **662ms** | 689ms | 295 | 5.0h |
+| C (warm2) | 44/50 = 88% | 686ms | 713ms | 292 | 4.9h |
+| D (warm3) | 46/50 = 92% | 710ms | 746ms | 288 | 5.0h |
+
+- 逐局翻转 vs V5: B 净 +3(t6s8/t6s10/t8s7/t9s9 得, t3s10 失); C 净 0(t6s8/t6s10/t9s9 得, t6s7/t7s8/t7s9 失); D 净 +2(t6s8/t6s10/t8s7 得, t7s9 失)
+- B 组除 task3 4/5 外其余 9 任务全 5/5; task6 3/5→5/5, task8 2/5→3/5, task9 4/5→5/5
+- 结论: B(warm1) 速度 662ms(-141ms vs V5)且成功率 94% 高于 V5/V4; C 与 V5 持平; D 92% 但速度/成功率均不如 B
+- 详见 `results/nightly_v5warm_bcd_report.md`, 单组 `results/nightly_v5warm_{b,c,d}_report.md`, 逐局 JSON `results/nightly_v5warm_*_7step_eval_dyn_report.json`
+
 ### V4 架构(零拷贝 K/V 直传, 2026-12-17 验证完毕)
 
 - 布局: 卡0=视觉+前缀A;卡1=前缀B+动作专家; 动作专家改双 K/V 输入(kv_a/kv_b)
@@ -205,6 +219,7 @@
 | B 组闭环冒烟 | `results/warmstart_b_smoke.md`, `results/warmstart_b_smoke/` |
 | P1 W8A16 动作专家 | `results/p1_w8a16_results.md`, `results/p1_action_w8a16/` |
 | P2 视觉打包/零拷贝/前缀瓶颈 | `results/p2_results.md`, `results/p2_host_pack/` |
+| V5+warm B/C/D 50局终版 | `results/nightly_v5warm_bcd_report.md`, `results/nightly_v5warm_{b,c,d}_report.md`, `results/nightly_v5warm_*_7step_eval_dyn_report.json` |
 | 工程记录(踩坑全录) | `devlocal/rk1828-pi05-deploy/NOTES.md` |
 
 **转换参数(笔记本 WSL2, rknn3-toolkit2)**:

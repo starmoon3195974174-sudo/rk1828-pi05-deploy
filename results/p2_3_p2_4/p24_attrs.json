@@ -1,0 +1,255 @@
+{
+ "old": {
+  "core_mask": "0xff",
+  "n_in": 1,
+  "n_out": 1,
+  "input_names": [
+   "imgs_norm"
+  ],
+  "output_names": [
+   "features"
+  ],
+  "dynamic_shape_ids": [
+   [
+    0,
+    [
+     [
+      2,
+      1,
+      224,
+      224,
+      16
+     ]
+    ]
+   ]
+  ],
+  "inputs": [
+   {
+    "name": "imgs_norm",
+    "n_dims": 5,
+    "shape": [
+     2,
+     1,
+     224,
+     224,
+     16
+    ],
+    "aligned_size": 3211264,
+    "n_elems": 1605632,
+    "dtype": "FLOAT16",
+    "layout": "NC1HWC2",
+    "layout_id": 3,
+    "stride": [
+     802816,
+     802816,
+     3584,
+     16,
+     1
+    ],
+    "core_id": 0
+   }
+  ],
+  "outputs": [
+   {
+    "name": "features",
+    "n_dims": 2,
+    "shape": [
+     512,
+     2048
+    ],
+    "aligned_size": 2097152,
+    "n_elems": 1048576,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "layout_id": 0,
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0
+   }
+  ]
+ },
+ "new": {
+  "core_mask": "0xff",
+  "n_in": 1,
+  "n_out": 1,
+  "input_names": [
+   "patches"
+  ],
+  "output_names": [
+   "features"
+  ],
+  "dynamic_shape_ids": [
+   [
+    0,
+    [
+     [
+      512,
+      588
+     ]
+    ]
+   ]
+  ],
+  "inputs": [
+   {
+    "name": "patches",
+    "n_dims": 2,
+    "shape": [
+     512,
+     588
+    ],
+    "aligned_size": 602112,
+    "n_elems": 301056,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "layout_id": 0,
+    "stride": [
+     588,
+     1
+    ],
+    "core_id": 0
+   }
+  ],
+  "outputs": [
+   {
+    "name": "features",
+    "n_dims": 2,
+    "shape": [
+     512,
+     2048
+    ],
+    "aligned_size": 2097152,
+    "n_elems": 1048576,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "layout_id": 0,
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0
+   }
+  ]
+ },
+ "manifest_checks": [
+  {
+   "io": "input",
+   "name": "patches",
+   "attr": {
+    "name": "patches",
+    "n_dims": 2,
+    "shape": [
+     512,
+     588
+    ],
+    "aligned_size": 602112,
+    "n_elems": 301056,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "layout_id": 0,
+    "stride": [
+     588,
+     1
+    ],
+    "core_id": 0
+   },
+   "manifest": {
+    "name": "patches",
+    "type": "float16",
+    "shape": [
+     512,
+     588
+    ],
+    "orig_shape": [
+     512,
+     588
+    ],
+    "layout": "undefined",
+    "category": "input",
+    "qtype": "float16",
+    "qmethod": "",
+    "scale": [],
+    "zero_point": [],
+    "min": [],
+    "max": [],
+    "plan_offset": 0,
+    "plan_size": 602112,
+    "stride": [
+     588,
+     1
+    ],
+    "surf_align_size": 1,
+    "stride_align_size": 1,
+    "plan_core_id": 0
+   },
+   "shape_eq": true,
+   "dtype_eq": true,
+   "layout_eq": true,
+   "stride_eq": true,
+   "plan_size_eq": true,
+   "core_id_eq": true
+  },
+  {
+   "io": "output",
+   "name": "features",
+   "attr": {
+    "name": "features",
+    "n_dims": 2,
+    "shape": [
+     512,
+     2048
+    ],
+    "aligned_size": 2097152,
+    "n_elems": 1048576,
+    "dtype": "FLOAT16",
+    "layout": "UNDEFINED",
+    "layout_id": 0,
+    "stride": [
+     2048,
+     1
+    ],
+    "core_id": 0
+   },
+   "manifest": {
+    "name": "features",
+    "type": "float16",
+    "shape": [
+     512,
+     2048
+    ],
+    "orig_shape": [
+     512,
+     2048
+    ],
+    "layout": "undefined",
+    "category": "output",
+    "qtype": "float16",
+    "qmethod": "",
+    "scale": [],
+    "zero_point": [],
+    "min": [],
+    "max": [],
+    "plan_offset": 0,
+    "plan_size": 2097152,
+    "stride": [
+     2048,
+     1
+    ],
+    "surf_align_size": 1,
+    "stride_align_size": 1,
+    "plan_core_id": 0
+   },
+   "shape_eq": true,
+   "dtype_eq": true,
+   "layout_eq": true,
+   "stride_eq": true,
+   "plan_size_eq": true,
+   "core_id_eq": true
+  }
+ ],
+ "old_in_bytes": 3211264,
+ "new_in_bytes": 602112,
+ "input_shrink_pct": 81.25,
+ "old_out_eq_new_out": true
+}

@@ -1,0 +1,78 @@
+{
+ "P": 522,
+ "frames": 214,
+ "task": 8,
+ "attrs": [
+  {
+   "tag": "vis_in",
+   "name": "patches",
+   "shape": [
+    512,
+    588
+   ],
+   "stride": [
+    588,
+    1
+   ],
+   "n_elems": 301056,
+   "aligned_size": 602112,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  },
+  {
+   "tag": "vis_out",
+   "name": "features",
+   "shape": [
+    512,
+    2048
+   ],
+   "stride": [
+    2048,
+    1
+   ],
+   "n_elems": 1048576,
+   "aligned_size": 2097152,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  },
+  {
+   "tag": "pa_prefix_in",
+   "name": "prefix_in",
+   "shape": [
+    522,
+    2048
+   ],
+   "stride": [
+    2048,
+    1
+   ],
+   "n_elems": 1069056,
+   "aligned_size": 2138112,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  }
+ ],
+ "binding": {
+  "vis_out_aligned": 2097152,
+  "pa_in_aligned": 2138112,
+  "shared_size": 2138112,
+  "tail_offset": 2097152,
+  "tail_bytes": 40960
+ },
+ "mismatches": {
+  "vis": 0,
+  "hm": 0,
+  "kv": 0,
+  "action": 0,
+  "tail": 0,
+  "grip": 0,
+  "nonfinite": 0
+ },
+ "passed": true
+}

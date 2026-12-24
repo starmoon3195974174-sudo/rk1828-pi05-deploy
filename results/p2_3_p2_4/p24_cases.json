@@ -1,0 +1,183 @@
+{
+ "cases": {
+  "seed7": {
+   "imgs_norm": [
+    [
+     2,
+     3,
+     224,
+     224
+    ],
+    "float32"
+   ],
+   "patches_fp16": [
+    [
+     512,
+     588
+    ],
+    "float16"
+   ],
+   "patches_fp32": [
+    [
+     512,
+     588
+    ],
+    "float32"
+   ],
+   "reference": [
+    [
+     512,
+     2048
+    ],
+    "float32"
+   ],
+   "patches_fp16_matches_ref_transform": true,
+   "patches_fp16_bytes_eq": true,
+   "grid_max_dev": 0.5,
+   "is_8bit_grid": false,
+   "fast_pack": "skipped: not 8-bit grid (continuous float, use numpy transform)",
+   "new_vs_reference": {
+    "finite": true,
+    "max_abs": 0.755950927734375,
+    "rel_l2": 0.004347187842368042,
+    "cosine": 0.9999906581559416,
+    "max_abs_ref": 154.3455810546875
+   },
+   "old_vs_reference": {
+    "finite": true,
+    "max_abs": 0.755950927734375,
+    "rel_l2": 0.004347187842368042,
+    "cosine": 0.9999906581559416,
+    "max_abs_ref": 154.3455810546875
+   },
+   "new_vs_old": {
+    "finite": true,
+    "max_abs": 0.0,
+    "rel_l2": 0.0,
+    "cosine": 1.0000000000000064,
+    "max_abs_ref": 154.25
+   },
+   "new_output_finite": true
+  },
+  "validation_t4_f0091": {
+   "imgs_norm": [
+    [
+     2,
+     3,
+     224,
+     224
+    ],
+    "float32"
+   ],
+   "patches_fp16": [
+    [
+     512,
+     588
+    ],
+    "float16"
+   ],
+   "patches_fp32": [
+    [
+     512,
+     588
+    ],
+    "float32"
+   ],
+   "reference": [
+    [
+     512,
+     2048
+    ],
+    "float32"
+   ],
+   "patches_fp16_matches_ref_transform": true,
+   "patches_fp16_bytes_eq": true,
+   "grid_max_dev": 1.52587890625e-05,
+   "is_8bit_grid": true,
+   "fast_pack_bytes_eq_patches_fp16": true,
+   "fast_pack_bytes_eq_ref_transform": true,
+   "new_vs_reference": {
+    "finite": true,
+    "max_abs": 0.8203125,
+    "rel_l2": 0.003014214398029573,
+    "cosine": 0.9999959703072197,
+    "max_abs_ref": 214.0192108154297
+   },
+   "old_vs_reference": {
+    "finite": true,
+    "max_abs": 0.8203125,
+    "rel_l2": 0.003014214398029573,
+    "cosine": 0.9999959703072197,
+    "max_abs_ref": 214.0192108154297
+   },
+   "new_vs_old": {
+    "finite": true,
+    "max_abs": 0.0,
+    "rel_l2": 0.0,
+    "cosine": 1.0000000000000027,
+    "max_abs_ref": 214.25
+   },
+   "new_output_finite": true
+  },
+  "validation_t8_f0118": {
+   "imgs_norm": [
+    [
+     2,
+     3,
+     224,
+     224
+    ],
+    "float32"
+   ],
+   "patches_fp16": [
+    [
+     512,
+     588
+    ],
+    "float16"
+   ],
+   "patches_fp32": [
+    [
+     512,
+     588
+    ],
+    "float32"
+   ],
+   "reference": [
+    [
+     512,
+     2048
+    ],
+    "float32"
+   ],
+   "patches_fp16_matches_ref_transform": true,
+   "patches_fp16_bytes_eq": true,
+   "grid_max_dev": 1.52587890625e-05,
+   "is_8bit_grid": true,
+   "fast_pack_bytes_eq_patches_fp16": true,
+   "fast_pack_bytes_eq_ref_transform": true,
+   "new_vs_reference": {
+    "finite": true,
+    "max_abs": 0.802764892578125,
+    "rel_l2": 0.003104958182173102,
+    "cosine": 0.9999957263665992,
+    "max_abs_ref": 196.97117614746094
+   },
+   "old_vs_reference": {
+    "finite": true,
+    "max_abs": 0.802764892578125,
+    "rel_l2": 0.003104958182173102,
+    "cosine": 0.9999957263665992,
+    "max_abs_ref": 196.97117614746094
+   },
+   "new_vs_old": {
+    "finite": true,
+    "max_abs": 0.0,
+    "rel_l2": 0.0,
+    "cosine": 1.0000000000000053,
+    "max_abs_ref": 197.5
+   },
+   "new_output_finite": true
+  }
+ }
+}

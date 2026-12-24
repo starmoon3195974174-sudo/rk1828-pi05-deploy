@@ -1,0 +1,95 @@
+{
+ "P": 532,
+ "frames": 214,
+ "task": 6,
+ "groups": [
+  "A",
+  "B",
+  "D"
+ ],
+ "attrs": [
+  {
+   "tag": "vis_in",
+   "name": "patches",
+   "shape": [
+    512,
+    588
+   ],
+   "stride": [
+    588,
+    1
+   ],
+   "n_elems": 301056,
+   "aligned_size": 602112,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  },
+  {
+   "tag": "vis_out",
+   "name": "features",
+   "shape": [
+    512,
+    2048
+   ],
+   "stride": [
+    2048,
+    1
+   ],
+   "n_elems": 1048576,
+   "aligned_size": 2097152,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  },
+  {
+   "tag": "pa_prefix_in",
+   "name": "prefix_in",
+   "shape": [
+    532,
+    2048
+   ],
+   "stride": [
+    2048,
+    1
+   ],
+   "n_elems": 1089536,
+   "aligned_size": 2179072,
+   "dtype": 1,
+   "layout": 0,
+   "core_id": 0,
+   "ok": true
+  }
+ ],
+ "binding": {
+  "shared_size": 2179072,
+  "tail_bytes": 81920
+ },
+ "mismatches": {
+  "B": {
+   "vis_eq": 0,
+   "hm_eq": 0,
+   "kv_eq": 0,
+   "action_eq": 0,
+   "kv_a_fresh": 0,
+   "kv_a_eq_A": 0,
+   "finite": 0,
+   "grip_eq": 0,
+   "tail_ok": 0
+  },
+  "D": {
+   "vis_eq": 0,
+   "hm_eq": 0,
+   "kv_eq": 0,
+   "action_eq": 0,
+   "kv_a_fresh": 0,
+   "kv_a_eq_A": 0,
+   "finite": 0,
+   "grip_eq": 0,
+   "tail_ok": 0
+  }
+ },
+ "passed": true
+}

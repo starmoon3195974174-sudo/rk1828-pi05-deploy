@@ -17,10 +17,12 @@
 | 视觉塔 CPU 基线 | 5040ms → 卡上 139ms(**36×**) | torch f32 vs RK1828 fp16 |
 | 官方 CPU 参考交叉验证 | 与自研 golden 一致到 1.2e-6 | ApxInf a8f0202 fp32_reference |
 | 厂商同级 ViT 参考 | Qwen3-VL-4B vision 单卡 98ms | 厂商自带模型 |
+| **LIBERO-10 闭环 50 局(当前生产 OPT-D)** | **47/50 = 94%, 推理 P50 578ms, P95max 591ms** | 10 任务×5 种子, 520 步 |
+| 生产配置(OPT-D) | V5 FP16 + warm1 + P2-4 视觉塔图块输入 + P2-2 视觉零拷贝 + P2-7 KV_A 补同步交叠 | 见 `docs/production_optd_config.md` |
 
 ### 延迟演进(同一任务口径)
 ```
-168s(工具链裸跑) → 2.8s(FFI常驻) → 1.27s(K/V驻留) → 1.11s(零拷贝) → 0.90s(warm-start replan)
+168s(工具链裸跑) → 2.8s(FFI常驻) → 1.27s(K/V驻留) → 1.11s(零拷贝) → 0.90s(warm-start replan) → 0.662s(V5+warm1 B组 50局) → 0.578s(OPT-D 50局, 当前生产)
 ```
 
 ### 10 步流匹配逐步误差(卡端 vs CPU golden)

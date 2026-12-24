@@ -1,12 +1,12 @@
 # RK3588 + 双 RK1828 NPU 部署 π0.5: 完整总结
 
-> 最后更新: 2026-12-22 | 状态: LIBERO-10 闭环 **V5+warm B组 47/50=94% @662ms**(新最佳) / **V4 46/50=92% @839ms**(逐局零翻转) / **V5 44/50=88% @803ms**(-36ms); FP8 方向已归档; P1 W8A16、P2 视觉打包/零拷贝分析完成(未进生产)
+> 最后更新: 2026-12-24 | 状态: LIBERO-10 闭环 **OPT-D 47/50=94% @578ms (P95max 591ms, 新最佳, 已接入生产)** / V5+warm1 FP16 B组 47/50=94% @662ms / V4 46/50=92% @839ms / V5 44/50=88% @803ms; FP8 已归档; P2-3/P2-4/P2-2/P2-7 完成
 
 ## 0. 一页速览
 
 - **目标**: 在 RK3588 EVB + 双 RK1828 NPU 加速卡上部署 π0.5 VLA 模型(~2.3B 参数), 跑通 LIBERO-10 闭环
-- **最终成绩**: 10 任务 × 5 种子 = 50 局, **47/50 = 94%**(V5+warm1, 520 步/局); 此前 V5(7步) 88% @803ms, V4 92% @839ms
-- **推理速度**: 从最初的 168s/次 → **~0.66s/次**(V5+warm1 闭环 P50 662ms, 提速 ~250 倍), 全任务抖动 <5%
+- **最终成绩**: 10 任务 × 5 种子 = 50 局, **47/50 = 94%**(OPT-D, 520 步/局; 与 V5+warm1 FP16 B 组逐局零翻转); 此前 V5+warm1 94% @662ms, V5(7步) 88% @803ms, V4 92% @839ms
+- **推理速度**: 从最初的 168s/次 → **~0.58s/次**(OPT-D 闭环 P50 578ms / P95max 591ms, 提速 ~290 倍), 全任务抖动 <5%
 - **覆盖**: 一套动态形状模型覆盖全部 10 个任务(6 档前缀长度), 切换 0.1s
 - **路线**: 未走 ApxInf Backend trait(逐算子)路线——RKNN3 是图级编译推理, 自建 ctypes FFI 执行路径
 
@@ -188,6 +188,24 @@
 - 结论: B(warm1) 速度 662ms(-141ms vs V5)且成功率 94% 高于 V5/V4; C 与 V5 持平; D 92% 但速度/成功率均不如 B
 - 详见 `results/nightly_v5warm_bcd_report.md`, 单组 `results/nightly_v5warm_{b,c,d}_report.md`, 逐局 JSON `results/nightly_v5warm_*_7step_eval_dyn_report.json`
 
+### OPT-B/C/D 50局闭环 + OPT-D 生产接入(2026-12-24)
+
+| 组 | 成功率 | 推理 P50 | P95max | 平均步数 | 墙钟 |
+|---|---|---|---|---|---|
+| V5(7步) | 44/50 = 88% | 803ms | 838ms | 308 | 5.7h |
+| FP16 B组(warm1) | 47/50 = 94% | 662ms | 689ms | 295 | 5.0h |
+| OPT-B (+P2-7 KV_A 补同步交叠) | 47/50 = 94% | 608ms | 626ms | 295 | 4.8h |
+| OPT-C (+P2-2 视觉零拷贝) | 47/50 = 94% | 611ms | 626ms | 295 | 4.7h |
+| **OPT-D (两项组合, 现生产默认)** | **47/50 = 94%** | **578ms** | **591ms** | 295 | 4.5h |
+
+- 三组相对 FP16 B 组 **逐局零翻转(50/50 全同)**, 失败局同为 t3s10 / t8s8 / t8s10; OPT-D 首次达成 <600ms 目标(较 FP16 B -84ms / -12.7%)
+- 构成: V5 FP16 + warm1 + P2-4 视觉塔图块输入(patches [512,588] FP16, -81.25% 输入缓冲) + P2-2 视觉输出→前缀A同卡 offset0 零拷贝(文本行常驻) + P2-7 KV_A 补同步移入 worker 与前缀B交叠(暴露 32ms→0.2ms, 前缀B计算不被拖慢)
+- 精度: 六档×214 帧逐字节一致(视觉/前缀/动作/夹爪), 尾部文本完整; 无驱动异常
+- P2-3 前缀A less_subgraph: 精度 fp16 噪声档但性能负优化(+14~19ms), 不采用; P2-4 视觉塔 patches: 逐位等价, 隔离 -25.6~-33.5ms; P2-2 零拷贝: 逐字节等价, 隔离 -37.5~-43.8ms; P2-7 KV_A 交叠: 逐字节等价, 隔离 -22.6~-41.3ms (组合 D -63.8~-70.8ms)
+- 生产接入: `scripts/run_closed_loop_dyn.py` 已替换为 OPT-D 实现(旧版备份 `run_closed_loop_dyn_legacy.py`); 启动 `scripts/production_optd_launch.sh`; 模型路径/SHA256/环境变量/回退见 `docs/production_optd_config.md`
+- W8A8 视觉塔(仅测时/精度): 速度 620ms 但 50局 0/50(0%), 精度彻底失败, 不采用
+- 报告: `results/p22b_zerocopy_results.md`, `results/p23_p24_results.md`, `results/p27_kva_overlap_results.md`, `results/nightly_v5opt_bcd_report.md`
+
 ### V4 架构(零拷贝 K/V 直传, 2026-12-17 验证完毕)
 
 - 布局: 卡0=视觉+前缀A;卡1=前缀B+动作专家; 动作专家改双 K/V 输入(kv_a/kv_b)
@@ -220,6 +238,11 @@
 | P1 W8A16 动作专家 | `results/p1_w8a16_results.md`, `results/p1_action_w8a16/` |
 | P2 视觉打包/零拷贝/前缀瓶颈 | `results/p2_results.md`, `results/p2_host_pack/` |
 | V5+warm B/C/D 50局终版 | `results/nightly_v5warm_bcd_report.md`, `results/nightly_v5warm_{b,c,d}_report.md`, `results/nightly_v5warm_*_7step_eval_dyn_report.json` |
+| OPT-B/C/D 50局终版 + 生产接入 | `results/nightly_v5opt_bcd_report.md`, `results/nightly_v5opt_{b,c,d}_7step_eval_dyn_report.json`, `docs/production_optd_config.md` |
+| P2-3/P2-4 前缀A less_subgraph + 视觉塔 patches | `results/p23_p24_results.md`, `results/p2_3_p2_4/` |
+| P2-2 第二阶段视觉零拷贝 | `results/p22b_zerocopy_results.md`, `results/p2_2_zerocopy/` |
+| P2-7 KV_A 补同步交叠 | `results/p27_kva_overlap_results.md`, `results/p27_kva_overlap/` |
+| 生产脚本/回退脚本 | `scripts/run_closed_loop_dyn.py`, `scripts/run_closed_loop_dyn_legacy.py`, `scripts/production_optd_launch.sh` |
 | 工程记录(踩坑全录) | `devlocal/rk1828-pi05-deploy/NOTES.md` |
 
 **转换参数(笔记本 WSL2, rknn3-toolkit2)**:
